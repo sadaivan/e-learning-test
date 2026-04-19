@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+
+# Environment variables (JANGAN di-push! Berisi API key rahasia)
+.env
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db

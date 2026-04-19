@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>E Learning TEST – EduBot AI</title>
+  <meta name="description" content="Platform E-Learning dengan AI Assistant EduBot untuk membantu proses belajar Anda secara interaktif dan menyenangkan." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- Background animated blobs -->
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <div class="app-wrapper">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-wrap">
+          <div class="logo-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-title">E Learning</span>
+            <span class="logo-badge">TEST</span>
+          </div>
+        </div>
+        <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <button class="new-chat-btn" id="newChatBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        Chat Baru
+      </button>
+
+      <div class="sidebar-section-label">Fitur Belajar</div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" id="navChat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Tanya EduBot</span>
+        </a>
+        <a href="#" class="nav-item" id="navUpload">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span>Analisis Dokumen</span>
+        </a>
+        <a href="#" class="nav-item" id="navQuiz">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Latihan Soal</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-section-label">Topik Populer</div>
+      <div class="topic-chips">
+        <button class="topic-chip" data-prompt="Jelaskan konsep limit dalam matematika dengan contoh">📐 Matematika</button>
+        <button class="topic-chip" data-prompt="Jelaskan hukum Newton dan penerapannya dalam kehidupan sehari-hari">⚛️ Fisika</button>
+        <button class="topic-chip" data-prompt="Jelaskan reaksi kimia dan berikan contohnya">🧪 Kimia</button>
+        <button class="topic-chip" data-prompt="Ceritakan sejarah kemerdekaan Indonesia secara singkat">🏛️ Sejarah</button>
+        <button class="topic-chip" data-prompt="Berikan tips menulis esai yang baik dan benar">✍️ Bahasa Indonesia</button>
+        <button class="topic-chip" data-prompt="Ajarkan saya vocabulary bahasa Inggris tingkat menengah">🌐 Bahasa Inggris</button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="ai-badge">
+          <div class="ai-dot"></div>
+          <span>Powered by Gemini AI</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+
+      <!-- HEADER -->
+      <header class="chat-header">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="header-info">
+          <div class="header-avatar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 20a8 8 0 1 0-16 0"/></svg>
+          </div>
+          <div>
+            <h1 class="header-title">EduBot AI</h1>
+            <p class="header-subtitle">Asisten Belajar Cerdas · <span class="status-dot"></span> Online</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="clearChatBtn" title="Hapus percakapan">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- CHAT SECTION -->
+      <section class="chat-section" id="chatSection">
+        <!-- Welcome Screen -->
+        <div class="welcome-screen" id="welcomeScreen">
+          <div class="welcome-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <h2 class="welcome-title">Selamat datang di <span class="gradient-text">E Learning TEST</span></h2>
+          <p class="welcome-desc">Saya <strong>EduBot</strong>, asisten AI belajar Anda. Tanyakan apapun tentang pelajaran, dan saya siap membantu!</p>
+          <div class="suggestion-grid">
+            <button class="suggestion-card" data-prompt="Buatkan saya soal latihan matematika tingkat SMA tentang trigonometri">
+              <span class="suggestion-icon">📐</span>
+              <span class="suggestion-text">Soal latihan trigonometri SMA</span>
+            </button>
+            <button class="suggestion-card" data-prompt="Jelaskan perbedaan sel hewan dan sel tumbuhan dengan detail">
+              <span class="suggestion-icon">🔬</span>
+              <span class="suggestion-text">Perbedaan sel hewan & tumbuhan</span>
+            </button>
+            <button class="suggestion-card" data-prompt="Bantu saya memahami konsep supply dan demand dalam ekonomi">
+              <span class="suggestion-icon">📊</span>
+              <span class="suggestion-text">Konsep supply & demand ekonomi</span>
+            </button>
+            <button class="suggestion-card" data-prompt="Bagaimana cara membuat esai argumentasi yang baik? Berikan strukturnya">
+              <span class="suggestion-icon">✍️</span>
+              <span class="suggestion-text">Cara membuat esai argumentasi</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Chat Messages -->
+        <div class="chat-messages" id="chatMessages"></div>
+      </section>
+
+      <!-- DOCUMENT UPLOAD SECTION -->
+      <section class="upload-section" id="uploadSection" style="display:none;">
+        <div class="upload-card">
+          <div class="upload-icon-big">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          </div>
+          <h2>Analisis Dokumen / Gambar</h2>
+          <p>Upload soal, materi, atau gambar — EduBot akan menganalisis dan menjelaskannya untuk Anda.</p>
+          <div class="drop-zone" id="dropZone">
+            <input type="file" id="fileInput" accept="image/*,.pdf" />
+            <div class="drop-zone-content">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></svg>
+              <span>Drag & drop atau <label for="fileInput" class="file-label">pilih file</label></span>
+              <small>Gambar (JPG, PNG, WEBP) atau PDF</small>
+            </div>
+          </div>
+          <div class="file-preview" id="filePreview" style="display:none;"></div>
+          <textarea id="filePrompt" class="upload-prompt-input" placeholder="Apa yang ingin Anda tanyakan tentang file ini? (opsional)" rows="2"></textarea>
+          <button class="send-file-btn" id="sendFileBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Analisis Sekarang
+          </button>
+        </div>
+        <div class="upload-result" id="uploadResult" style="display:none;">
+          <h3>Hasil Analisis</h3>
+          <div id="uploadResultText" class="result-text"></div>
+        </div>
+      </section>
+
+      <!-- QUIZ SECTION -->
+      <section class="quiz-section" id="quizSection" style="display:none;">
+        <div class="quiz-card">
+          <div class="quiz-icon-big">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <h2>Generator Soal Latihan</h2>
+          <p>Buat soal latihan custom sesuai mata pelajaran dan tingkat kesulitan yang Anda inginkan.</p>
+          <div class="quiz-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="quizSubject">Mata Pelajaran</label>
+                <select id="quizSubject">
+                  <option value="Matematika">Matematika</option>
+                  <option value="Fisika">Fisika</option>
+                  <option value="Kimia">Kimia</option>
+                  <option value="Biologi">Biologi</option>
+                  <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+                  <option value="Bahasa Inggris">Bahasa Inggris</option>
+                  <option value="Sejarah">Sejarah</option>
+                  <option value="Ekonomi">Ekonomi</option>
+                  <option value="Geografi">Geografi</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="quizLevel">Jenjang</label>
+                <select id="quizLevel">
+                  <option value="SD">SD</option>
+                  <option value="SMP">SMP</option>
+                  <option value="SMA" selected>SMA</option>
+                  <option value="Universitas">Universitas</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="quizDifficulty">Kesulitan</label>
+                <select id="quizDifficulty">
+                  <option value="mudah">Mudah</option>
+                  <option value="sedang" selected>Sedang</option>
+                  <option value="sulit">Sulit</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="quizTopic">Topik Spesifik (opsional)</label>
+              <input type="text" id="quizTopic" placeholder="Contoh: persamaan kuadrat, fotosintesis, dll..." />
+            </div>
+            <div class="form-group">
+              <label for="quizCount">Jumlah Soal</label>
+              <div class="count-input">
+                <button class="count-btn" id="decreaseCount">−</button>
+                <span id="quizCount">5</span>
+                <button class="count-btn" id="increaseCount">+</button>
+              </div>
+            </div>
+            <button class="generate-quiz-btn" id="generateQuizBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              Buat Soal Sekarang
+            </button>
+          </div>
+        </div>
+        <div class="quiz-result" id="quizResult" style="display:none;">
+          <h3>Soal Latihan</h3>
+          <div id="quizResultText" class="result-text"></div>
+        </div>
+      </section>
+
+      <!-- INPUT AREA -->
+      <div class="input-area" id="inputArea">
+        <div class="input-container">
+          <button class="attach-btn" id="attachBtn" title="Upload file">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+          </button>
+          <textarea
+            id="userInput"
+            class="chat-input"
+            placeholder="Tanyakan sesuatu kepada EduBot..."
+            rows="1"
+            autocomplete="off"
+          ></textarea>
+          <button class="send-btn" id="sendBtn" title="Kirim">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+        <p class="input-disclaimer">EduBot dapat membuat kesalahan. Selalu verifikasi jawaban penting.</p>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Overlay for mobile -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
